@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт: Задание 4 - Валидация и Cookies | u82360</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            padding: 40px 20px;
+            color: #1e1e1e;
+        }
+
+        .report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border: 2px solid #000;
+            box-shadow: 12px 12px 0 rgba(0,0,0,0.05);
+        }
+
+        .report-header {
+            border-bottom: 3px solid #000;
+            padding: 30px;
+            background: #fafafa;
+        }
+
+        .report-header h1 {
+            font-size: 28px;
+            letter-spacing: -1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .report-header p {
+            margin-top: 12px;
+            color: #333;
+            font-size: 16px;
+            border-left: 4px solid #000;
+            padding-left: 16px;
+        }
+
+        .login-badge {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 6px 14px;
+            font-family: monospace;
+            font-size: 18px;
+            margin-top: 16px;
+            letter-spacing: 1px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #444;
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 14px;
+            margin-left: 12px;
+            font-family: monospace;
+        }
+
+        .steps-list {
+            padding: 20px 30px 40px;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .step-number {
+            font-size: 22px;
+            font-weight: 800;
+            background: #000;
+            color: #fff;
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            text-align: center;
+            line-height: 48px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .step-desc {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            background: #f4f4f4;
+            padding: 12px 16px;
+            border-left: 6px solid #000;
+        }
+
+        .screenshot-box {
+            margin: 16px 0 8px;
+            background: #fefefe;
+            border: 1px solid #aaa;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .screenshot-box img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            background: #fff;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.05);
+        }
+
+        .file-name {
+            margin-top: 12px;
+            font-family: monospace;
+            font-size: 14px;
+            background: #eaeaea;
+            display: inline-block;
+            padding: 4px 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .step-comment {
+            margin-top: 12px;
+            font-style: normal;
+            color: #2c2c2c;
+            font-size: 15px;
+            background: #fffae6;
+            padding: 8px 12px;
+            border-left: 3px solid #000;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            border-top: 2px solid #000;
+            padding: 24px 30px;
+            background: #faf9f8;
+            font-size: 14px;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        @media (max-width: 750px) {
+            .steps-list {
+                padding: 10px 16px;
+            }
+            .step-number {
+                width: 36px;
+                height: 36px;
+                line-height: 36px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <div class="report-header">
+        <h1>◈ ОТЧЁТ ПО ЗАДАНИЮ 4 ◈</h1>
+        <p>Валидация формы на бекэнде с использованием Cookies. Подсветка полей с ошибками,<br>
+        сохранение успешных данных в Cookie на 1 год, одноразовые Cookie для ошибок.</p>
+        <div class="login-badge">Работу выполнил: Копылов Кирилл</div>
+    </div>
+
+    <div class="steps-list">
+
+        <!-- 1 -->
+        <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-desc">Подключение к серверу через SSH (PuTTY)</div>
+            <div class="screenshot-box">
+                <img src="1.png" alt="скриншот 1 - вход по ssh" onerror="this.src='https://placehold.co/800x400?text=1.png'">
+                <div class="file-name">1.png</div>
+            </div>
+            <div class="step-comment">✓ Вход под пользователем u82360, подготовка к редактированию файлов для задания 4.</div>
+        </div>
+
+        <!-- 2 -->
+        <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-desc">Редактирование index.php — добавление проверок и подсветки ошибок</div>
+            <div class="screenshot-box">
+                <img src="2.png" alt="скриншот 2 - редактирование index.php">
+                <div class="file-name">2.png</div>
+            </div>
+            <div class="step-comment">✓ В index.php добавлены: чтение Cookie с сохранёнными данными, подсветка полей с ошибками (CSS-класс error-input), вывод сообщений об ошибках рядом с полями.</div>
+        </div>
+
+        <!-- 3 -->
+        <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-desc">Редактирование save.php — обработчик формы</div>
+            <div class="screenshot-box">
+                <img src="3.png" alt="скриншот 3 - редактирование save.php">
+                <div class="file-name">3.png</div>
+            </div>
+            <div class="step-comment">✓ save.php — это обработчик, который принимает данные из формы, валидирует их с помощью регулярных выражений, при ошибках сохраняет их в сессию (одноразовые Cookie) и редиректит обратно, а при успехе — сохраняет данные в БД и записывает в Cookie на 1 год.</div>
+        </div>
+
+        <!-- 4 -->
+        <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-desc">Установка прав на файлы (chmod 644)</div>
+            <div class="screenshot-box">
+                <img src="4.png" alt="скриншот 4 - права на файлы">
+                <div class="file-name">4.png</div>
+            </div>
+            <div class="step-comment">✓ Установлены права 644 на index.php и save.php — веб-сервер может читать и выполнять PHP-файлы.</div>
+        </div>
+
+        <!-- 5 -->
+        <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-desc">Проверка: данные успешно сохраняются в БД</div>
+            <div class="screenshot-box">
+                <img src="5.png" alt="скриншот 5 - успешное сохранение">
+                <div class="file-name">5.png</div>
+            </div>
+            <div class="step-comment">✓ Форма заполнена корректно, после отправки появилось зелёное сообщение об успехе. Данные записались в таблицы applications и application_languages.</div>
+        </div>
+
+        <!-- 6 -->
+        <div class="step-item">
+            <div class="step-number">6</div>
+            <div class="step-desc">Проверка валидации: ошибка в поле ФИО</div>
+            <div class="screenshot-box">
+                <img src="6.png" alt="скриншот 6 - ошибка в ФИО">
+                <div class="file-name">6.png</div>
+            </div>
+            <div class="step-comment">✓ В поле ФИО введены цифры (например, "Кирилл 123"). Сервер вернул ошибку: "ФИО должно содержать только буквы, пробелы и дефисы". Поле подсвечено красным.</div>
+        </div>
+
+        <!-- 7 -->
+        <div class="step-item">
+            <div class="step-number">7</div>
+            <div class="step-desc">Проверка валидации: ошибка в поле E-mail</div>
+            <div class="screenshot-box">
+                <img src="7.png" alt="скриншот 7 - ошибка в email">
+                <div class="file-name">7.png</div>
+            </div>
+            <div class="step-comment">✓ В поле email не указан символ "@" (например, "6392522mail.ru"). Сервер вернул ошибку: "Введите корректный email в формате user@example.com". Поле подсвечено красным.</div>
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        Отчёт по заданию 4. Веб-сервер: kubsu-dev.ru<br>
+        Реализовано: валидация регулярными выражениями, Cookie для успешных данных (1 год), одноразовые Cookie для ошибок, подсветка полей, сохранение в БД через prepared statements.
+    </div>
+</div>
+</body>
+</html>
